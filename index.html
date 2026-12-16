@@ -99,12 +99,36 @@ label.fld > span{font-size:9.5px;font-weight:700;letter-spacing:.12em;text-trans
 .pill.alc{background:rgba(242,115,74,.14);color:#a8452a}
 .pills{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:3px}
 .dropcol{display:flex;flex-direction:column;gap:8px;flex:0 0 auto;width:200px}
-.ocrline{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--muted);line-height:1.35}
-.ocrline .spin{width:12px;height:12px}
-.ocrline.ok{color:var(--accentink)}
-.ocrline.bad{color:var(--bad)}
+.dropcol .btn{align-self:center}
+.drop.has{cursor:zoom-in}
+.sfx{position:relative}
+.sfx input{padding-right:30px}
+.sfx > i{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-style:normal;font-weight:600;color:var(--muted);pointer-events:none}
+.stysec{display:flex;flex-direction:column;gap:9px;border-top:1px solid var(--grid);padding-top:13px}
+.stysec .lbl{font-size:9.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.stylist{display:grid;grid-template-columns:repeat(auto-fill,minmax(186px,1fr));gap:8px;max-height:216px;overflow:auto;padding:1px}
+.styc{position:relative;display:flex;align-items:center;gap:9px;min-width:0;text-align:left;padding:6px 8px;border:1px solid var(--edge);border-radius:12px;background:rgba(255,255,255,.8);color:var(--ink)}
+.styc:hover{background:#fff;box-shadow:0 0 0 2px var(--ring)}
+.styc .tx{min-width:0;flex:1;font-size:12.5px;font-weight:700;line-height:1.25}
+.styc .tx small{display:block;font-weight:400;font-size:11px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.styc .ph{flex:0 0 auto}
+.styc.new{border-style:dashed;border-color:var(--accentink)}
+.styc .x{border:none;background:none;color:var(--muted);font-size:15px;line-height:1;padding:4px;flex:0 0 auto}
+.styc .x:hover{color:var(--bad)}
+.addrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.addrow input{flex:1 1 160px;width:auto;min-width:0}
+.note{font-size:12px;color:var(--warn);font-weight:600}
+.note:empty{display:none}
+dialog .btn:not(.primary):not(.remove):not(.armed){border-color:rgba(95,108,125,.28)}
+.styv{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}
+.styv .big{flex:0 0 auto;width:280px;height:280px;max-width:100%;border-radius:14px;border:1px solid var(--edge);background:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--muted);overflow:hidden}
+.styv .big img{width:100%;height:100%;object-fit:contain}
+.styv .fields{flex:1 1 220px;min-width:0;display:flex;flex-direction:column;gap:12px}
+.dlg-x{position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:50%;border:1px solid var(--edge);background:rgba(255,255,255,.95);color:var(--ink);font-size:18px;line-height:1;box-shadow:0 1px 6px rgba(31,45,75,.18);z-index:2}
+.dlg-x:hover{background:#fff;color:var(--bad)}
+.btn.remove{color:#fff;background:var(--bad)}
+.btn.remove:hover{color:#fff;background:var(--bad)}
 .fgrid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-input.auto,select.auto{background:rgba(47,155,214,.10);box-shadow:inset 0 0 0 1px rgba(47,155,214,.4)}
 .facl{display:flex;flex-direction:column;gap:2px;max-height:50vh;overflow:auto;margin-top:8px;border:1px solid var(--edge);border-radius:12px;background:rgba(255,255,255,.55);padding:4px}
 .facr{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:9px;font-size:13px;cursor:pointer}
 .facr:hover{background:#fff}
@@ -157,7 +181,6 @@ dialog.mid{max-width:640px}
 .drop{width:200px;height:200px;border-radius:14px;border:1.5px dashed rgba(95,108,125,.4);background:rgba(255,255,255,.6);display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;color:var(--muted);cursor:pointer;overflow:hidden;position:relative;padding:10px}
 .drop:hover,.drop.over{border-color:var(--accentink);background:#fff;color:var(--accentink)}
 .drop img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
-.drop .rep{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);font-size:11px;font-weight:600;background:rgba(255,255,255,.92);border:1px solid var(--edge);border-radius:999px;padding:3px 10px;color:var(--ink);white-space:nowrap}
 .ptiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:10px;max-height:52vh;overflow:auto;padding:2px}
 .ptile{border:1px solid var(--edge);border-radius:13px;background:rgba(255,255,255,.75);overflow:hidden;cursor:pointer;position:relative;text-align:left;padding:0;display:flex;flex-direction:column}
 .ptile:hover{background:#fff}
@@ -168,9 +191,12 @@ dialog.mid{max-width:640px}
 .ptile .tx small{display:block;font-weight:400;color:var(--muted);font-size:10.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ptile .ck{position:absolute;top:6px;right:6px;width:20px;height:20px;border-radius:50%;background:var(--sel);color:#fff;font-size:12px;display:none;align-items:center;justify-content:center}
 .ptile.on .ck{display:flex}
-dialog.lb{max-width:92vw;max-height:92vh;padding:10px;background:#fff;cursor:zoom-out;width:auto}
+.ptile:disabled{opacity:.55;cursor:default}
+dialog.lb{max-width:92vw;max-height:92vh;padding:10px;background:#fff;cursor:zoom-out;width:fit-content;min-width:260px}
 dialog.lb img{display:block;max-width:calc(92vw - 20px);max-height:calc(92vh - 50px);object-fit:contain;margin:0 auto}
 .lb-cap{font-size:12px;color:var(--muted);text-align:center;margin-top:6px}
+.lb-ft{display:flex;justify-content:center;margin-top:8px}
+.lb-ft[hidden]{display:none}
 @media (max-width:640px){.dropcol{width:100%}.main{padding-block:12px 30px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}.drop{width:100%;height:220px}.tools select{min-width:0;flex:1 1 120px}.fgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#flow{display:none}}
 </style>
@@ -199,6 +225,7 @@ dialog.lb img{display:block;max-width:calc(92vw - 20px);max-height:calc(92vh - 5
     </div>
     <div class="spacer"></div>
     <div class="save" id="save"></div>
+    <button class="btn sm" id="facBtn" title="Choose which factories are offered on a fragrance. Only Saul and Judah see this button." hidden>⚙ Fragrance factories</button>
     <div class="who" id="whoName"></div>
   </div>
   <div class="main"><div class="wrap" id="view"></div></div>
@@ -207,7 +234,10 @@ dialog.lb img{display:block;max-width:calc(92vw - 20px);max-height:calc(92vh - 5
 <dialog id="fDlg" class="mid"></dialog>
 <dialog id="pDlg" class="wide"></dialog>
 <dialog id="aDlg"></dialog>
-<dialog id="lbDlg" class="lb" onclick="this.close()"><img id="lbImg" alt=""><div class="lb-cap" id="lbCap"></div></dialog>
+<dialog id="sDlg" class="wide"></dialog>
+<dialog id="yDlg" class="mid"></dialog>
+<dialog id="lbDlg" class="lb" onclick="this.close()"><button class="dlg-x" id="lbX" title="Close" aria-label="Close">×</button><img id="lbImg" alt=""><div class="lb-cap" id="lbCap"></div><div class="lb-ft" id="lbFt" hidden><button class="btn sm" id="lbNew">New picture</button></div></dialog>
+<dialog id="cDlg"></dialog>
 <input type="file" id="imgPick" accept="image/*" style="display:none">
 
 <script src="https://alcdn.msauth.net/browser/2.38.0/js/msal-browser.min.js"></script>
@@ -234,13 +264,11 @@ const CFG = {
   fullPath      : "Fragrance Library/full",     // <id>.jpg, 1400px
   quoteImgPath  : "Quote Sheets/Quote Images",  // style photos, shared with Quote Tracker
   thumbPx       : 220,                          // stored in the list row as a JPEG data URL
-  ocr : {                                       // label reader (Tesseract), loaded the first time a photo is added
-    lib    : "https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js",
-    worker : "https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js",
-    core   : "https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1",
-    lang   : "https://cdn.jsdelivr.net/npm/@tesseract.js-data/eng@1.0.0/4.0.0_best_int",
-    langFile : ""                               // optional: one file with the language data, fetched by the page itself
-  }
+  // The code a factory prints on its labels: filled in when the factory is picked.
+  facCodes      : [[/jing\s*hui/i, "JJNGH"], [/rife\s*show/i, "RFS"]],
+  // Who sees the Fragrance factories button: Microsoft account ids. It only hides the button: this page has no
+  // permissions of its own, and what a person may write is SharePoint's to say.
+  admins : ["83c3a481-6405-4bac-b8ba-3bf358f3bdee", "5d650c56-1533-41a2-9918-e339ae288c38"]
 };
 const LIB_COLS = ["Title","Factory","FactoryCode","Thumb"];
 const MAP_COLS = ["Title","StyleKey","FragranceIds","FragranceNames"];
@@ -250,6 +278,7 @@ const G = "https://graph.microsoft.com/v1.0";
 const keyOf = s => String(s || "").toUpperCase().replace(/[^A-Z0-9_-]/g, "");
 const normName = s => String(s || "").trim().replace(/\s+/g, " ").toLowerCase();
 const encPath = p => p.split("/").map(encodeURIComponent).join("/");
+const codeFor = name => (CFG.facCodes.find(x => x[0].test(name || "")) || [])[1] || "";
 const splitIds = v => String(v || "").split(/[;,\s]+/).filter(Boolean);
 const byText = (a, b) => String(a).localeCompare(String(b), undefined, { numeric:true, sensitivity:"base" });
 const $ = s => document.querySelector(s);
@@ -274,6 +303,8 @@ const msalApp = window.msal ? new msal.PublicClientApplication({
   auth:{ clientId:CFG.clientId, authority:"https://login.microsoftonline.com/" + CFG.tenantId, redirectUri },
   cache:{ cacheLocation:"localStorage", storeAuthStateInCookie:false }
 }) : null;
+/* Saul and Judah, by account id (the demo: ?demo=admin). It decides what is shown, nothing else. */
+const isAdmin = () => DEMO ? /[?&]demo=admin\b/.test(location.search) : !!(S.acct && CFG.admins.indexOf(S.acct.localAccountId) >= 0);
 const framed = (function(){ try { return window.self !== window.top; } catch(e){ return true; } })();
 
 async function getToken(scopes){
@@ -587,9 +618,10 @@ function rebuildStyles(){
   S.manual.forEach(r => { if (!m.has(r.key)) add(r, "Manual"); });
   S.styles = Array.from(m.values()).sort((a, b) => byText(a.style, b.style));
 }
-async function loadPhotos(){
+async function loadPhotos(more){
   if (!S.drive) return;
   const keys = [], seen = new Set();
+  (more || []).forEach(k => { if (k && !seen.has(k) && !S.photos.has(k)){ seen.add(k); keys.push(k); } });
   S.styles.forEach(s => { if (s.img && !seen.has(s.img) && !S.photos.has(s.img)){ seen.add(s.img); keys.push(s.img); } });
   const jobs = []; for (let i = 0; i < keys.length; i += 20) jobs.push(keys.slice(i, i + 20));
   let idx = 0;
@@ -644,6 +676,19 @@ async function saveScents(style, ids){
     if (d){ S.dupes.delete(key); for (const id of d) await gf(itemsPath(CFG.listMap) + "/" + id, { method:"DELETE" }).catch(() => {}); }
   })());
 }
+/* Adds and takes off scents on one style, starting from its row as it is now and not as this page loaded it, so two
+   people's changes to one style both stay. A row this page knows is read again by its id; when it knows none, the
+   list is read again, in case someone else has made one since. */
+async function changeScents(style, add, gone, listRead){
+  const key = keyOf(style), c = S.cols.map, known = S.map.get(key);
+  if (known){
+    try { const r = await gf(itemsPath(CFG.listMap) + "/" + known.itemId + "?$expand=fields"); known.ids = splitIds((r.fields || {})[c.FragranceIds]); }
+    catch(e){ if (e.status !== 404) throw e; S.map.delete(key); await loadMap(); }
+  } else if (!listRead) await loadMap();
+  const now = (S.map.get(key) || { ids:[] }).ids, ids = now.filter(i => gone.indexOf(i) < 0);
+  add.forEach(i => { if (ids.indexOf(i) < 0) ids.push(i); });
+  if (ids.join(";") !== now.join(";")) await saveScents(style, ids);
+}
 /* A rename rewrites FragranceNames on every style using it, so other tools and
    Excel/Power Automate readers never show a stale name. */
 async function cascadeName(fid){
@@ -683,20 +728,31 @@ function thumbUrl(img){
 const fullBlob = img => new Promise((ok, bad) => drawTo(img, 1400).toBlob(b => b ? ok(b) : bad(new Error("Encode failed")), "image/jpeg", .86));
 const fullPathFor = id => "/drives/" + S.drive + "/root:/" + encPath(CFG.fullPath) + "/" + encodeURIComponent(id) + ".jpg";
 
-async function openLightbox(f){
-  const dlg = $("#lbDlg"), im = $("#lbImg");
-  im.src = f.thumb || ""; $("#lbCap").textContent = f.name + " · loading full size…";
-  dlg.showModal();
+/* The picture, large, with an × to close. img: one picked in the window and not saved yet, shown as it is. onNew: the
+   fragrance window's "New picture". */
+let lbSeq = 0;
+async function openLightbox(f, o){
+  o = o || {};
+  const dlg = $("#lbDlg"), im = $("#lbImg"), my = ++lbSeq, name = f.name || "New fragrance";
+  $("#lbFt").hidden = !o.onNew;
+  $("#lbNew").onclick = e => { e.stopPropagation(); dlg.close(); o.onNew(); };
+  im.src = o.img || f.thumb || ""; im.alt = name;
+  $("#lbCap").textContent = o.img ? name + " · not saved yet" : name + " · loading full size…";
+  dlg.showModal(); $("#lbX").focus();
+  if (o.img) return;
+  let cap = name + (f.factory ? " · " + f.factory : "") + (f.code ? " · " + f.code : "");
   try {
-    const it = await gf(fullPathFor(f.id));
-    if (it && it["@microsoft.graph.downloadUrl"] && dlg.open) im.src = it["@microsoft.graph.downloadUrl"];
-    $("#lbCap").textContent = f.name + (f.factory ? " · " + f.factory : "") + (f.code ? " · " + f.code : "");
-  } catch(e){ $("#lbCap").textContent = f.name + " (full size not found — showing thumbnail)"; }
+    const it = await gf(fullPathFor(f.id)), u = it && it["@microsoft.graph.downloadUrl"];
+    if (my !== lbSeq) return;
+    if (u && dlg.open) im.src = u;
+  } catch(e){ cap = name + " (full size not found — showing thumbnail)"; }
+  if (my === lbSeq) $("#lbCap").textContent = cap;
 }
 
 /* ============================== RENDER ============================== */
 let rq = 0;
-function schedRender(){ if (rq) return; rq = requestAnimationFrame(() => { rq = 0; renderAll(); }); }
+const LIVE = new Set();                          // open windows that show style pictures: drawn again as those arrive
+function schedRender(){ if (rq) return; rq = requestAnimationFrame(() => { rq = 0; renderAll(); LIVE.forEach(f => f()); }); }
 function usage(){
   const u = new Map();
   S.map.forEach(r => r.ids.forEach(i => (u.get(i) || u.set(i, []).get(i)).push(r.style)));
@@ -712,7 +768,7 @@ function renderAll(){
   const caret = keep ? document.activeElement.selectionStart : null;
   v.innerHTML = "";
   if (S.missing.length){ v.appendChild(setupBanner()); return; }
-  if (DEMO){ const b = el("div", "banner demo"); b.innerHTML = "<b>Demo</b> Sample fragrances and styles. Changes stay in this tab only — reload to start over. Try + Add fragrance with a photo of a sampler label (the fields fill in), or pick a scent on the Styles tab."; v.appendChild(b); }
+  if (DEMO){ const b = el("div", "banner demo"); b.innerHTML = "<b>Demo</b> Sample fragrances and styles. Changes stay in this tab only — reload to start over. Try + Add fragrance, open one to add styles to it, or pick a scent on the Styles tab."; v.appendChild(b); }
   if (S.optMiss && S.optMiss.length){
     const b = el("div", "banner");
     b.appendChild(el("span", null, "Fragrance_Library is missing: " + S.optMiss.map(k => OPT_COLS.find(x => x.key === k).label).join(", ") + "."));
@@ -750,8 +806,6 @@ function renderLib(v, u){
   const list = S.lib.filter(f => (!S.fac || f.factory === S.fac) &&
     (!q || hay(f).indexOf(q) >= 0));
   bar.appendChild(el("span", "count", list.length + " of " + S.lib.length));
-  const fb = el("button", "btn", "Factories"); fb.title = "Choose which factories make fragrance"; fb.onclick = openFactories;
-  bar.appendChild(fb);
   const add = el("button", "btn primary", "+ Add fragrance"); add.onclick = () => openFrag(null);
   bar.appendChild(add);
   v.appendChild(bar);
@@ -794,6 +848,7 @@ function scentChips(ids, onRemove){
   });
   return w;
 }
+const srcName = x => x === "QT" ? "Quote Tracker" : x === "UPC" ? "UPC Master" : "Added here";
 function renderStyles(v){
   const bar = el("div", "card tools");
   bar.appendChild(searchBox(S.sq, "Search style, description or scent", "sq", x => { S.sq = x; }));
@@ -833,16 +888,12 @@ function renderStyles(v){
   const tb = el("tbody");
   rows.forEach(s => {
     const tr = el("tr"), cur = S.map.get(s.key), ids = cur ? cur.ids : [];
-    const ph = el("div", "ph"), p = S.photos.get(s.img);
-    if (p === undefined && S.drive) ph.classList.add("load");
-    else if (p){ const i = el("img"); i.src = p; i.alt = ""; i.loading = "lazy"; ph.appendChild(i); }
-    else ph.appendChild(el("span", "none", "—"));
-    const c0 = el("td", "ph-c"); c0.appendChild(ph); tr.appendChild(c0);
+    const c0 = el("td", "ph-c"); c0.appendChild(stylePic(s)); tr.appendChild(c0);
     tr.appendChild(el("td", "sty", s.style));
     tr.appendChild(el("td", "desc", s.desc || ""));
-    const src = el("td", "src"); s.src.forEach(x => src.appendChild(el("span", "pill m", x === "QT" ? "Quote Tracker" : x === "UPC" ? "UPC Master" : "Added here"))); tr.appendChild(src);
+    const src = el("td", "src"); s.src.forEach(x => src.appendChild(el("span", "pill m", srcName(x)))); tr.appendChild(src);
     const sc2 = el("td");
-    if (ids.length) sc2.appendChild(scentChips(ids, id => saveScents(s.style, ids.filter(x => x !== id)).then(renderAll).catch(() => {})));
+    if (ids.length) sc2.appendChild(scentChips(ids));        // no × here: a scent comes off under Change, which asks first
     else { const b = el("button", "pick", "+ Pick scent"); b.onclick = () => openPicker(s); sc2.appendChild(b); }
     tr.appendChild(sc2);
     const ac = el("td", "act");
@@ -851,137 +902,6 @@ function renderStyles(v){
     tb.appendChild(tr);
   });
   t.appendChild(tb); sc.appendChild(t); card.appendChild(sc); v.appendChild(card);
-}
-
-/* =========================== LABEL READER ===========================
-   Tesseract runs in the browser, loaded the first time a photo is added. The photo
-   is greyscaled and Otsu-thresholded first; if that pass finds too little, a plain
-   greyscale pass runs. Results only pre-fill the form — nothing saves on its own. */
-/* Sampler label → fields. Tolerant of Tesseract noise ("Pcrce nt", stray "|", "SN"). */
-function parseLabel(text, factories){
-  const out = {};
-  const lines = String(text || "").split(/\r?\n/).map(l => l.replace(/[“”"`~_—–=|\\]+/g, " ").replace(/\s+/g, " ").trim()).filter(Boolean);
-  const key = l => l.toLowerCase().replace(/[^a-z0-9%:]/g, "");
-  const after = l => { const i = l.indexOf(":"); return i >= 0 ? l.slice(i + 1).trim() : l.replace(/^\S+\s*(option)?\s*/i, "").trim(); };
-  const num = s => s.replace(/[oO]/g, "0").replace(/[lI|]/g, "1").replace(/[sS](?=\d)|(?<=\d)[sS]/g, "5");
-  let first = -1;
-  lines.forEach((l, i) => {
-    const k = key(l);
-    let hit = true;
-    if (/^.{0,3}date/.test(k)){
-      const v = num(after(l)).replace(/\s+/g, "");
-      let m = v.match(/(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2,4})/), d = null;
-      if (m){ let y = +m[3]; if (y < 100) y += 2000; d = [y, +m[1], +m[2]]; }
-      else if ((m = v.match(/(\d{4})[\/.-](\d{1,2})[\/.-](\d{1,2})/))) d = [+m[1], +m[2], +m[3]];
-      if (d && d[1] >= 1 && d[1] <= 12 && d[2] >= 1 && d[2] <= 31) out.date = d[0] + "-" + String(d[1]).padStart(2, "0") + "-" + String(d[2]).padStart(2, "0");
-    } else if (/^.{0,3}(scent)?opt[i1l]?on/.test(k) || /^.{0,3}scent(code|no|#)/.test(k)){
-      const m = after(l).match(/[A-Za-z0-9][A-Za-z0-9\-\/.]*\d[A-Za-z0-9\-\/.]*|\d[A-Za-z0-9\-\/.]*/);
-      if (m) out.option = m[0].replace(/[.\-\/]+$/, "").replace(/^(\d{3,6})\.(\d{1,2})$/, "$1-$2");   // 5475.2 → 5475-2 (dash read as dot)
-    } else if (/^.{0,3}p[ec]r[ce]{1,2}[ec]?nt|^.{0,3}perc|^.{0,3}conc/.test(k)){
-      const m = num(after(l)).replace(/\s+/g, "").match(/(\d{1,3}(?:[.,]\d+)?)%?/);
-      if (m){
-        let n = parseFloat(m[1].replace(",", "."));
-        if (n > 100 && /9$/.test(m[1]) && !/%/.test(after(l))) n = Math.floor(n / 10);   // "20%" read as "209"
-        if (n >= 0 && n <= 100) out.pct = n;
-      }
-    } else if (/^.{0,3}(factory|item|fty)(code|no|#)/.test(k) || /^.{0,3}code:/.test(k)){
-      const m = after(l).match(/[A-Za-z0-9][A-Za-z0-9\-\/.]*/);
-      if (m) out.code = m[0];
-    } else hit = false;
-    if (hit && first < 0) first = i;
-  });
-  /* factory code = the 3-letter code printed under the labelled lines (e.g. RFS) */
-  if (!out.code && first >= 0){
-    for (let i = lines.length - 1; i > first && !out.code; i--){
-      const m = lines[i].match(/(?:^|[^A-Za-z])([A-Z]{3})(?![A-Za-z])/);
-      if (m && !/^(EDP|EDT|OZ|ML)$/.test(m[1])) out.code = m[1];
-    }
-  }
-  /* description = the lines above the first labelled line, with edge junk trimmed */
-  const descLines = (first < 0 ? lines.slice(0, 2) : lines.slice(0, first)).map(l => {
-    let t = l.split(" ").filter(x => /[A-Za-z0-9]/.test(x));
-    const word2 = x => /^\d+$/.test(x) || /^[&+]$/.test(x) || (/^[A-Z][a-z]$/.test(x) && /[aeiouy]|^(Mr|Ms|Dr|St)$/.test(x));   // "La", "De", "7" stay; "SN", "ll", "Bl" go
-    while (t.length > 1 && t[0].length <= 2 && !word2(t[0])) t.shift();
-    while (t.length > 1 && t[t.length - 1].length <= 2 && !/^[A-Z][a-z]?$/.test(t[t.length - 1]) && !/^\d+$/.test(t[t.length - 1])) t.pop();
-    return t.join(" ").replace(/[^A-Za-z0-9)%]+$/, "");
-  }).filter(l => (l.match(/[A-Za-z]/g) || []).length >= 3);
-  if (descLines.length) out.desc = descLines.join(" ");
-  /* a factory named anywhere on the label */
-  const flat = key(lines.join(" "));
-  const f = (factories || []).find(n => { const kn = key(n); return kn.length >= 4 && flat.indexOf(kn) >= 0; });
-  if (f) out.factory = f;
-  return out;
-}
-
-let ocrWorker = null, ocrLoading = null, ocrProg = null;
-function loadScript(src){
-  return new Promise((ok, bad) => {
-    const s = document.createElement("script"); s.src = src; s.onload = ok;
-    s.onerror = () => bad(new Error("the label reader couldn't load (blocked network?)"));
-    document.head.appendChild(s);
-  });
-}
-function getOcr(){
-  if (ocrWorker) return Promise.resolve(ocrWorker);
-  if (!ocrLoading) ocrLoading = (async () => {
-    if (!window.Tesseract) await loadScript(CFG.ocr.lib);
-    if (CFG.ocr.langFile){                                     // seed Tesseract's own cache so it never downloads
-      const r = await fetch(CFG.ocr.langFile);
-      if (!r.ok) throw new Error("the label reader's language file is missing (" + r.status + ")");
-      await idbPut("./eng.traineddata", new Uint8Array(await r.arrayBuffer()));
-    }
-    let failed;
-    const dead = new Promise((_, bad) => { failed = bad; setTimeout(() => bad(new Error("the label reader didn't start")), 120000); });
-    ocrWorker = await Promise.race([dead, Tesseract.createWorker("eng", 1, {
-      workerPath:CFG.ocr.worker, corePath:CFG.ocr.core, langPath:new URL(CFG.ocr.lang, location.href).href,
-      errorHandler:e => failed(new Error("the label reader failed to start (" + (e && e.message || e) + ")")),
-      logger:m => { if (ocrProg && m && typeof m.progress === "number") ocrProg(m.status || "", m.progress); }
-    })]);
-    return ocrWorker;
-  })().catch(e => { ocrLoading = null; throw e; });
-  return ocrLoading;
-}
-function idbPut(key, val){                                     // idb-keyval's default store, which Tesseract reads
-  return new Promise((ok, bad) => {
-    const rq = indexedDB.open("keyval-store");
-    rq.onupgradeneeded = () => rq.result.createObjectStore("keyval");
-    rq.onerror = () => bad(rq.error);
-    rq.onsuccess = () => {
-      const db = rq.result, tx = db.transaction("keyval", "readwrite");
-      tx.objectStore("keyval").put(val, key);
-      tx.oncomplete = () => { db.close(); ok(); }; tx.onerror = () => bad(tx.error);
-    };
-  });
-}
-function ocrCanvas(img, bw){
-  const sc = Math.min(1800 / Math.max(img.width, img.height), 2.5);
-  const c = document.createElement("canvas");
-  c.width = Math.max(1, Math.round(img.width * sc)); c.height = Math.max(1, Math.round(img.height * sc));
-  const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
-  const id = x.getImageData(0, 0, c.width, c.height), d = id.data, hist = new Array(256).fill(0);
-  for (let i = 0; i < d.length; i += 4){ const g = (d[i] * 299 + d[i + 1] * 587 + d[i + 2] * 114) / 1000 | 0; d[i] = d[i + 1] = d[i + 2] = g; hist[g]++; }
-  if (bw){                                                     // Otsu threshold
-    const n = c.width * c.height; let sum = 0; for (let t = 0; t < 256; t++) sum += t * hist[t];
-    let sB = 0, wB = 0, best = 0, th = 128;
-    for (let t = 0; t < 256; t++){
-      wB += hist[t]; if (!wB) continue; const wF = n - wB; if (!wF) break;
-      sB += t * hist[t]; const v = wB * wF * Math.pow(sB / wB - (sum - sB) / wF, 2);
-      if (v > best){ best = v; th = t; }
-    }
-    for (let i = 0; i < d.length; i += 4) d[i] = d[i + 1] = d[i + 2] = d[i] > th ? 255 : 0;
-  }
-  x.putImageData(id, 0, 0);
-  return c;
-}
-async function readLabel(img, factories, prog){
-  ocrProg = prog;
-  try {
-    const w = await getOcr();
-    const a = parseLabel((await w.recognize(ocrCanvas(img, true))).data.text, factories);
-    if (Object.keys(a).length >= 3) return a;
-    const b = parseLabel((await w.recognize(ocrCanvas(img, false))).data.text, factories);
-    return Object.keys(b).length > Object.keys(a).length ? b : a;
-  } finally { ocrProg = null; }
 }
 
 /* ============================ DIALOGS =============================== */
@@ -994,58 +914,75 @@ function dlgShell(d, title, sub){
 }
 function field(label, input){ const l = el("label", "fld"); l.appendChild(el("span", null, label)); l.appendChild(input); return l; }
 
-/* Add / edit one sampler fragrance. Staged: nothing is written until Save; Cancel
-   (or Esc) backs out at any point, including mid-save. */
+/* Enter goes to the next field, and from the last one to the window's button. */
+function enterNext(list){
+  list.forEach((x, i) => x.addEventListener("keydown", e => {
+    if (e.key !== "Enter" || e.isComposing || x.tagName === "BUTTON") return;
+    const n = list.slice(i + 1).find(y => !y.disabled); if (!n) return;
+    if (x.tagName !== "SELECT") e.preventDefault();              // a dropdown's own Enter still picks the line
+    n.focus(); if (n.tagName === "INPUT" && n.type !== "date") n.select();
+  }));
+}
+/* One question before something is taken away. Cancel has the focus, so Enter alone never removes. */
+function ask(title, text, yes){
+  return new Promise(done => {
+    const d = $("#cDlg"), { bd, ft } = dlgShell(d, title); let ans = false;
+    bd.appendChild(el("div", null, text)); ft.appendChild(el("div", "spacer"));
+    const no = el("button", "btn", "Cancel"), ok = el("button", "btn remove", yes);
+    no.onclick = () => d.close(); ok.onclick = () => { ans = true; d.close(); };
+    ft.appendChild(no); ft.appendChild(ok);
+    d.onclose = () => done(ans);
+    d.showModal(); no.focus();
+  });
+}
+/* A style's small picture: shimmering while it is on its way, a dash when there is none. */
+function stylePic(s){
+  const ph = el("div", "ph"), p = S.photos.get(s.img);
+  if (p === undefined && S.drive) ph.classList.add("load");
+  else if (p){ const i = el("img"); i.src = p; i.alt = ""; i.loading = "lazy"; ph.appendChild(i); }
+  else ph.appendChild(el("span", "none", "—"));
+  return ph;
+}
+const styleOf = (key, style) => S.styles.find(x => x.key === key) || { key, style:style || key, desc:"", img:key, src:new Set() };
+const srcReading = () => S.src.qtState === "loading" || S.src.upcState === "loading";
+const srcErrors = () => [S.src.qtState === "err" && "Quote Tracker: " + S.src.qtErr, S.src.upcState === "err" && "UPC_MASTER: " + S.src.upcErr].filter(Boolean);
+
+/* Add / edit one sampler fragrance. Staged: nothing is written until Save, the styles
+   added here included; Cancel (or Esc) backs out at any point, including mid-save. */
 function openFrag(f, onDone){
-  const d = $("#fDlg"), isNew = !f, users = f ? (usage().get(f.id) || []) : [];
-  const st = { file:null, img:null, thumb:f ? f.thumb : "", busy:false, abort:null, armed:false, ocr:0 };
+  const d = $("#fDlg"), isNew = !f;
+  const st = { id:f ? f.id : null, img:null, thumb:f ? f.thumb : "", abort:null, armed:false, add:new Map() };   // add: styles waiting for Save
+  const used = () => st.id ? Array.from(S.map.values()).filter(r => r.ids.indexOf(st.id) >= 0).map(r => styleOf(r.key, r.style)).sort((a, b) => byText(a.style, b.style)) : [];
+  const users = used();
   const { bd, ft } = dlgShell(d, isNew ? "New fragrance" : "Edit fragrance", isNew ? "A sampler fragrance from a factory" : (users.length ? "Used by " + users.length + " style" + (users.length > 1 ? "s" : "") : "Not used by any style yet"));
-  const row = el("div", "frow");
-  const drop = el("div", "drop");
+  const err = el("div", "err-line");
+
+  /* the picture: a click opens it large; New picture, a drop or a paste replaces it */
+  const drop = el("div", "drop"), newPic = el("button", "btn sm", "New picture");
+  drop.tabIndex = 0; drop.setAttribute("role", "button");
   const paint = () => {
-    drop.innerHTML = "";
-    if (st.thumb){ const i = el("img"); i.src = st.thumb; i.alt = ""; drop.appendChild(i); drop.appendChild(el("span", "rep", "Click, drop or paste to replace")); }
+    drop.innerHTML = ""; drop.classList.toggle("has", !!st.thumb); newPic.hidden = !st.thumb;
+    drop.title = st.thumb ? "Open the picture" : "Add a picture";
+    if (st.thumb){ const i = el("img"); i.src = st.thumb; i.alt = "Open the picture"; drop.appendChild(i); }
     else drop.appendChild(el("span", null, "Click, drop or paste a picture"));
   };
   const take = async file => {
     if (!file || !/^image\//.test(file.type)){ err.textContent = "That isn't an image."; return; }
-    try { st.img = await decodeImage(file); st.file = file; st.thumb = thumbUrl(st.img); err.textContent = ""; paint(); }
-    catch(e){ err.textContent = e.message; return; }
-    runOcr(false);                                           // fills only the empty fields; "Read label again" overwrites
+    try { st.img = await decodeImage(file); st.thumb = thumbUrl(st.img); err.textContent = ""; paint(); }
+    catch(e){ err.textContent = e.message; }
   };
-  const ocrl = el("div", "ocrline");
-  const ocrMsg = (cls, text, withCancel, withRetry) => {
-    ocrl.className = "ocrline" + (cls ? " " + cls : ""); ocrl.innerHTML = "";
-    if (cls === "busy") ocrl.appendChild(el("div", "spin"));
-    if (text) ocrl.appendChild(el("span", null, text));
-    if (withCancel){ const x = el("button", "linkbtn", "Cancel"); x.onclick = () => { st.ocr = 0; ocrMsg("", "", false, true); }; ocrl.appendChild(x); }
-    if (withRetry && st.img){ const r = el("button", "linkbtn", text ? "Read label again" : "Read label from photo"); r.onclick = () => runOcr(true); ocrl.appendChild(r); }
-  };
-  const runOcr = async force => {
-    if (!st.img) return;
-    const my = ++ocrSeq; st.ocr = my;
-    ocrMsg("busy", ocrWorker ? "Reading label…" : "Loading label reader…", true);
-    try {
-      const res = await readLabel(st.img, fragFactories(), (status, p) => {
-        if (st.ocr !== my) return;
-        ocrMsg("busy", /recogni/i.test(status) ? "Reading label… " + Math.round(p * 100) + "%" : "Loading label reader (first time only)…", true);
-      });
-      if (st.ocr !== my || !d.open) return;
-      const n = fill(res, force);
-      ocrMsg(n ? "ok" : "bad", n ? "Filled " + n + " field" + (n > 1 ? "s" : "") + " from the label. Check them before saving." :
-        "Couldn't read the label. Try a straight, close photo, or fill it in by hand.", false, true);
-    } catch(e){ console.warn("Label reader:", e); if (st.ocr === my) ocrMsg("bad", "The label reader couldn't load here. Fill it in by hand.", false, true); }
-  };
-  drop.onclick = () => { const i = $("#imgPick"); i.value = ""; i.onchange = () => take(i.files[0]); i.click(); };
+  const choose = () => { const i = $("#imgPick"); i.value = ""; i.onchange = () => { if (i.files[0]) take(i.files[0]); }; i.click(); };
+  newPic.onclick = choose;
+  drop.onclick = () => { if (!st.thumb) choose(); else openLightbox(f || { name:nm.value.trim() }, { img:st.img ? st.img.src : "", onNew:choose }); };
+  drop.onkeydown = e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); drop.click(); } };
   drop.ondragover = e => { e.preventDefault(); drop.classList.add("over"); };
   drop.ondragleave = () => drop.classList.remove("over");
   drop.ondrop = e => { e.preventDefault(); drop.classList.remove("over"); take(e.dataTransfer.files[0]); };
   d.onpaste = e => { const it = Array.from(e.clipboardData.items || []).find(x => /^image\//.test(x.type)); if (it){ e.preventDefault(); take(it.getAsFile()); } };
-  paint();
-  const dropcol = el("div", "dropcol"); dropcol.appendChild(drop); dropcol.appendChild(ocrl);
-  if (isNew) ocrl.appendChild(el("span", null, "Add a photo of the label and the fields fill in."));
+  const dropcol = el("div", "dropcol"); dropcol.appendChild(drop); dropcol.appendChild(newPic);
 
-  const fields = el("div", "fields");
+  /* the fields, typed by hand */
+  const row = el("div", "frow"), fields = el("div", "fields");
   let fac;
   const ff = fragFactories();
   if (ff.length){
@@ -1056,7 +993,7 @@ function openFrag(f, onDone){
     fac.value = f ? f.factory : "";
   } else { fac = el("input"); fac.value = f ? f.factory : ""; fac.placeholder = S.facErr || "Factory"; }
   fields.appendChild(field("Factory", fac));
-  if (S.factories.length && !S.facRows.some(x => x.frag)){
+  if (isAdmin() && S.factories.length && !S.facRows.some(x => x.frag)){
     const tip = el("button", "linkbtn", "Showing every factory — choose which make fragrance");
     tip.onclick = () => { d.close(); openFactories(); };
     fields.appendChild(tip);
@@ -1070,37 +1007,68 @@ function openFrag(f, onDone){
   const g1 = el("div", "fgrid2"); g1.appendChild(field("Date", dt)); g1.appendChild(field("Scent Option", opt)); fields.appendChild(g1);
   const alc = el("input"); alc.type = "number"; alc.min = "0"; alc.max = "100"; alc.step = "0.1"; alc.inputMode = "decimal";
   alc.value = f && f.alc != null ? String(f.alc) : ""; alc.placeholder = "From the label"; gate(alc, "Alcohol");
-  const code = el("input"); code.value = f ? f.code : ""; code.placeholder = "3-letter code on the label";
-  const g2 = el("div", "fgrid2"); g2.appendChild(field("Percent", alc)); g2.appendChild(field("Factory code", code)); fields.appendChild(g2);
-  [fac, nm, dt, opt, alc, code].forEach(i => i.addEventListener("input", () => i.classList.remove("auto")));
-  [fac, dt].forEach(i => i.addEventListener("change", () => i.classList.remove("auto")));
-  const fill = (r, force) => {
-    let n = 0;
-    const put = (inp, v, blank) => {
-      if (v == null || v === "" || inp.disabled) return;
-      if (!force && !blank) return;
-      if (inp.tagName === "SELECT" && !Array.from(inp.options).some(o => o.value === v)) return;
-      inp.value = String(v); inp.classList.add("auto"); n++;
-    };
-    if (!r.factory && r.code){                               // a code seen before names its factory
-      const seen = S.lib.filter(x => x.code && x.code.toUpperCase() === String(r.code).toUpperCase()).map(x => x.factory);
-      if (seen.length) r.factory = seen.sort((a, b) => seen.filter(v => v === b).length - seen.filter(v => v === a).length)[0];
-    }
-    put(fac, r.factory, !fac.value);
-    put(nm, r.desc, !nm.value.trim());
-    put(dt, r.date, !dt.value);
-    put(opt, r.option, !opt.value.trim());
-    put(alc, r.pct, alc.value === "");
-    put(code, r.code, !code.value.trim());
-    return n;
-  };
-  if (users.length){
-    const w = el("div", "chips");
-    users.slice().sort(byText).forEach(s => { const b = el("button", "pick", s); b.title = "Show this style"; b.onclick = () => { d.close(); S.view = "sty"; S.sf = "all"; S.sq = s; renderAll(); }; w.appendChild(b); });
-    fields.appendChild(field("Used by", w));
-  }
+  const pc = el("div", "sfx"); pc.appendChild(alc); pc.appendChild(el("i", null, "%"));
+  const code = el("input"); code.value = f ? (f.code || codeFor(f.factory)) : ""; code.placeholder = "Code on the label";
+  const g2 = el("div", "fgrid2"); g2.appendChild(field("Percent", pc)); g2.appendChild(field("Factory code", code)); fields.appendChild(g2);
+  let facWas = fac.value;
+  fac.addEventListener("change", () => {                         // the factory's own code; another factory's, filled before, goes
+    const c = codeFor(fac.value);
+    if (c) code.value = c; else if (code.value && code.value === codeFor(facWas)) code.value = "";
+    facWas = fac.value;
+  });
   row.appendChild(dropcol); row.appendChild(fields); bd.appendChild(row);
-  const err = el("div", "err-line"); bd.appendChild(err);
+
+  /* its styles: typed, or picked from the list; a click opens one */
+  const sec = el("div", "stysec"), lbl = el("div", "lbl"), slist = el("div", "stylist"), note = el("div", "note");
+  const inp = el("input"); inp.placeholder = "Type a Style #";
+  const addB = el("button", "btn", "Add"), pickB = el("button", "btn", "Pick from a list…");
+  const paintStyles = () => {
+    const now = used(), n = now.length + st.add.size, top = slist.scrollTop;
+    lbl.textContent = n ? "Styles with this fragrance · " + n : "Styles with this fragrance";
+    slist.innerHTML = ""; slist.style.display = n ? "" : "none";
+    Array.from(st.add.values()).map(s => [s, true]).concat(now.map(s => [s, false])).forEach(([s, fresh]) => {
+      const c = el("div", "styc" + (fresh ? " new" : "")); c.tabIndex = 0; c.setAttribute("role", "button"); c.title = "Open " + s.style;
+      c.appendChild(stylePic(s));
+      const tx = el("div", "tx", s.style); tx.appendChild(el("small", null, (fresh ? "Not saved yet" : s.desc) || " ")); c.appendChild(tx);
+      if (fresh){ const x = el("button", "x", "×"); x.title = "Don't add " + s.style; x.onclick = e => { e.stopPropagation(); st.add.delete(s.key); note.textContent = ""; paintStyles(); }; c.appendChild(x); }
+      c.onclick = () => openStyle(s, onDone ? null : leave);
+      c.onkeydown = e => { if (e.target === c && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); c.click(); } };
+      slist.appendChild(c);
+    });
+    slist.scrollTop = top;
+  };
+  /* Several at once with commas. A number on neither list is still added, and said: it may be a typing slip. */
+  const addTyped = () => {
+    const words = inp.value.split(/[,;]+/).map(x => x.trim()).filter(x => keyOf(x)), has = new Set(used().map(s => s.key));
+    const odd = [], had = [];
+    words.forEach(w => {
+      const k = keyOf(w), s = S.styles.find(x => x.key === k);
+      if (has.has(k)){ had.push(s ? s.style : w); return; }
+      if (!s) odd.push(w);
+      st.add.set(k, s || { key:k, style:w, desc:"", img:k, src:new Set() });
+    });
+    inp.value = "";
+    note.textContent = [had.length && had.join(", ") + (had.length > 1 ? " already have" : " already has") + " this fragrance.",
+      odd.length && odd.join(", ") + (srcReading() ? ": still reading Quote Tracker and UPC_MASTER, so not checked yet." :
+        (odd.length > 1 ? " aren't" : " isn't") + " a Fragrance style in Quote Tracker or UPC_MASTER. Check the number before you save.")].filter(Boolean).join(" ");
+    paintStyles();
+    if (odd.length) loadPhotos(odd.map(keyOf)).then(paintStyles).catch(() => {});
+    return odd.length;
+  };
+  addB.onclick = () => { addTyped(); inp.focus(); };
+  pickB.onclick = () => openStylePick(new Set(used().map(s => s.key).concat(Array.from(st.add.keys()))), nm.value.trim(), list => { list.forEach(s => st.add.set(s.key, s)); note.textContent = ""; paintStyles(); });
+  const ar = el("div", "addrow"); ar.appendChild(inp); ar.appendChild(addB); ar.appendChild(pickB);
+  sec.appendChild(lbl); sec.appendChild(slist); sec.appendChild(ar); sec.appendChild(note); bd.appendChild(sec);
+  bd.appendChild(err);
+  LIVE.add(paintStyles); d.onclose = () => LIVE.delete(paintStyles);
+
+  const values = () => JSON.stringify([fac.value, nm.value, dt.value, opt.value, alc.value, code.value, !!st.img, Array.from(st.add.keys()), inp.value.trim()]);
+  const before = values();
+  /* A style's "Show on the Styles tab": closes this window, asking first when it holds something unsaved. */
+  const leave = async s => {
+    if (values() !== before && !(await ask("Leave without saving?", "What you changed on this fragrance isn't saved yet.", "Leave"))) return false;
+    d.close(); S.view = "sty"; S.sf = "all"; S.sq = s.style; renderAll(); return true;
+  };
 
   if (!isNew){
     const del = el("button", "btn danger", "Delete");
@@ -1120,56 +1088,134 @@ function openFrag(f, onDone){
   ft.appendChild(el("div", "spacer"));
   const cancel = el("button", "btn", "Cancel");
   const save = el("button", "btn primary", isNew ? "Add fragrance" : "Save");
-  cancel.onclick = () => { st.ocr = 0; if (st.abort) st.abort.abort(); d.close(); };
-  d.oncancel = () => { st.ocr = 0; if (st.abort) st.abort.abort(); };
+  cancel.onclick = () => { if (st.abort) st.abort.abort(); d.close(); };
+  d.oncancel = () => { if (st.abort) st.abort.abort(); };
   ft.appendChild(cancel); ft.appendChild(save);
+  enterNext([fac, nm, dt, opt, alc, code, inp]);
+  inp.addEventListener("keydown", e => { if (e.key !== "Enter" || e.isComposing) return; e.preventDefault(); if (inp.value.trim()) addTyped(); else save.focus(); });
 
   save.onclick = async () => {
     const name = nm.value.trim().replace(/\s+/g, " "), factory = fac.value.trim(), cd = code.value.trim();
     const option = opt.value.trim(), date = dt.value || "";
     if (!factory){ err.textContent = "Pick the factory."; fac.focus(); return; }
     if (!name){ err.textContent = "Description is required."; nm.focus(); return; }
-    const clash = option && S.lib.find(x => x.factory === factory && normName(x.option) === normName(option) && (!f || x.id !== f.id));
+    const clash = option && S.lib.find(x => x.factory === factory && normName(x.option) === normName(option) && x.id !== st.id);
     if (clash){ err.textContent = "Scent option " + option + " from " + factory + " is already in the library (“" + clash.name + "”)."; opt.focus(); return; }
+    if (alc.validity && alc.validity.badInput){ err.textContent = "Percent must be a number."; alc.focus(); return; }
     const av = String(alc.value).trim(), an = av === "" ? null : Number(av);
     if (an != null && (isNaN(an) || an < 0 || an > 100)){ err.textContent = "Percent must be between 0 and 100."; alc.focus(); return; }
-    st.ocr = 0;
-    st.abort = new AbortController(); const signal = st.abort.signal;
+    if (inp.value.trim() && addTyped()){ err.textContent = "Check the style you typed, then save again."; return; }
+    st.abort = new AbortController(); const signal = st.abort.signal, was = f ? f.name : null;
     save.disabled = true; save.textContent = "Saving…"; err.textContent = "";
-    const c = S.cols.lib, fields = {};
-    fields[c.Title] = name; fields[c.Factory] = factory; fields[c.FactoryCode] = cd;
-    if (c.Alcohol) fields[c.Alcohol] = an;
-    if (c.SampleDate) fields[c.SampleDate] = date;
-    if (c.ScentOption) fields[c.ScentOption] = option;
-    if (st.file) fields[c.Thumb] = st.thumb;
+    const c = S.cols.lib, body = {};
+    body[c.Title] = name; body[c.Factory] = factory; body[c.FactoryCode] = cd;
+    if (c.Alcohol) body[c.Alcohol] = an;
+    if (c.SampleDate) body[c.SampleDate] = date;
+    if (c.ScentOption) body[c.ScentOption] = option;
+    if (st.img) body[c.Thumb] = st.thumb;
+    let rec = null;
     try {
-      let id = f ? f.id : null;
       await track((async () => {
-        if (isNew){ const r = await gf(itemsPath(CFG.listLib), { method:"POST", signal, body:JSON.stringify({ fields }) }); id = String(r.id); }
-        else await gf(itemsPath(CFG.listLib) + "/" + id + "/fields", { method:"PATCH", signal, body:JSON.stringify(fields) });
-        if (st.img && DEMO) DEMO_DB.full[id] = URL.createObjectURL(await fullBlob(st.img));
+        /* st.id: a new one that saved and then failed on its picture or a style is not made a second time */
+        if (!st.id){ const r = await gf(itemsPath(CFG.listLib), { method:"POST", signal, body:JSON.stringify({ fields:body }) }); st.id = String(r.id); }
+        else await gf(itemsPath(CFG.listLib) + "/" + st.id + "/fields", { method:"PATCH", signal, body:JSON.stringify(body) });
+        const old = S.libById.get(st.id) || {};
+        const next = { id:st.id, name, factory, code:cd, thumb:st.thumb, alc:c.Alcohol ? an : (old.alc == null ? null : old.alc),
+          date:c.SampleDate ? date : (old.date || ""), option:c.ScentOption ? option : (old.option || "") };
+        if (old.id) rec = Object.assign(old, next); else { rec = next; S.lib.push(rec); S.libById.set(rec.id, rec); }
+        S.lib.sort((a, b) => byText(a.name, b.name));
+        if (st.img && DEMO) DEMO_DB.full[st.id] = URL.createObjectURL(await fullBlob(st.img));
         else if (st.img && S.drive){
           const blob = await fullBlob(st.img);
-          await fetch(G + fullPathFor(id) + ":/content", { method:"PUT", signal, headers:{ Authorization:"Bearer " + (await getToken()), "Content-Type":"image/jpeg" }, body:blob })
-            .then(r => { if (!r.ok) throw new Error("Full-size upload failed (" + r.status + ") — the thumbnail saved"); });
+          await fetch(G + fullPathFor(st.id) + ":/content", { method:"PUT", signal, headers:{ Authorization:"Bearer " + (await getToken()), "Content-Type":"image/jpeg" }, body:blob })
+            .then(r => { if (!r.ok) throw new Error("the full-size picture didn't upload (" + r.status + ")"); });
         }
       })());
-      const renamed = f && normName(f.name) !== normName(name);
-      const rec = { id, name, factory, code:cd, thumb:st.thumb, alc:c.Alcohol ? an : (f ? f.alc : null),
-        date:c.SampleDate ? date : (f ? f.date : ""), option:c.ScentOption ? option : (f ? f.option : "") };
-      if (f){ Object.assign(f, rec); } else { S.lib.push(rec); S.libById.set(id, rec); }
-      S.lib.sort((a, b) => byText(a.name, b.name));
+      if (st.add.size){
+        if (Array.from(st.add.keys()).some(k => !S.map.has(k))) await loadMap();
+        for (const s of Array.from(st.add.values())){
+          if (signal.aborted) throw new DOMException("stopped", "AbortError");
+          try { await changeScents(s.style, [st.id], [], true); } catch(e){ throw new Error(s.style + " didn't save (" + e.message + ")"); }
+          st.add.delete(s.key);
+        }
+        rebuildStyles();
+      }
       d.close(); renderAll();
-      if (renamed) cascadeName(id);
+      if (was != null && normName(was) !== normName(name)) cascadeName(st.id);
       if (onDone) onDone(rec);
     } catch(e){
-      if (e.name === "AbortError"){ if (isNew) loadLib().then(renderAll).catch(() => {}); return; }
-      err.textContent = e.message; save.disabled = false; save.textContent = isNew ? "Add fragrance" : "Save";
+      if (e.name === "AbortError"){ if (isNew || st.id) Promise.all([loadLib(), loadMap()]).then(() => { rebuildStyles(); renderAll(); }).catch(() => {}); return; }
+      err.textContent = rec ? "The fragrance is saved, but " + e.message + ". Press Save to try the rest again." : e.message;
+      save.disabled = false; save.textContent = rec || !isNew ? "Save" : "Add fragrance"; renderAll(); paintStyles();
     } finally { st.abort = null; }
   };
-  d.showModal(); (isNew ? fac : save).focus();
+  paint(); paintStyles();
+  d.showModal(); d.scrollTop = 0; (isNew ? fac : save).focus({ preventScroll:true });
 }
-let ocrSeq = 0;
+
+/* One style, opened from a fragrance: its picture, description and scents. onShow: "Show on the Styles tab" (none when
+   the fragrance window was itself opened from a style's scent picker). */
+async function openStyle(s, onShow){
+  const d = $("#yDlg"), my = openStyle.n = (openStyle.n || 0) + 1, { bd, ft } = dlgShell(d, s.style, s.desc || "");
+  const x = el("button", "dlg-x", "×"); x.title = "Close"; x.setAttribute("aria-label", "Close"); x.onclick = () => d.close(); d.appendChild(x);
+  const w = el("div", "styv"), big = el("div", "big"), fields = el("div", "fields"), small = S.photos.get(s.img);
+  if (small){ const i = el("img"); i.src = small; i.alt = s.style; big.appendChild(i); } else big.textContent = small === undefined && S.drive ? "Loading…" : "No picture";
+  const ids = (S.map.get(s.key) || { ids:[] }).ids;
+  const sc = el("div"); sc.appendChild(ids.length ? scentChips(ids) : el("span", "hint", "No scent saved yet")); fields.appendChild(field("Scents", sc));
+  if (s.src && s.src.size){
+    const p = el("div", "pills"); s.src.forEach(v => p.appendChild(el("span", "pill m", srcName(v)))); fields.appendChild(field("Found in", p));
+  }
+  w.appendChild(big); w.appendChild(fields); bd.appendChild(w);
+  ft.appendChild(el("div", "spacer"));
+  if (onShow){ const go = el("button", "btn", "Show on the Styles tab"); go.onclick = async () => { if (await onShow(s)) d.close(); }; ft.appendChild(go); }
+  const cl = el("button", "btn primary", "Close"); cl.onclick = () => d.close(); ft.appendChild(cl);
+  d.showModal(); cl.focus();
+  if (!S.drive) return;
+  try {
+    const it = await gf("/drives/" + S.drive + "/root:/" + encPath(CFG.quoteImgPath) + "/full/" + encodeURIComponent(s.img) + ".jpg"), u = it && it["@microsoft.graph.downloadUrl"];
+    if (u && my === openStyle.n && d.open){ const i = el("img"); i.alt = s.style; i.src = u; big.innerHTML = ""; big.appendChild(i); }
+  } catch(e){ if (my === openStyle.n && !small) big.textContent = e.status === 404 ? "No picture" : "The picture couldn't be read"; }
+}
+
+/* The list of styles to add a fragrance to: every Fragrance style, with its picture and the scents it has. has: the
+   keys that already have it or are waiting to be saved. */
+const PICK_MAX = 240;
+function openStylePick(has, name, onAdd){
+  const d = $("#sDlg"), { bd, ft } = dlgShell(d, "Add to styles", name ? "Styles that use " + name : "Styles that use this fragrance"), sel = new Map();
+  let q = "", bare = false;
+  const top = el("div", "frow"); top.style.alignItems = "center";
+  const qi = el("input"); qi.type = "search"; qi.placeholder = "Search style, description or scent"; qi.style.flex = "1 1 220px"; qi.style.width = "auto";
+  qi.oninput = () => { q = normName(qi.value); paint(); };
+  const seg = el("div", "seg"), all = el("button", "on", "All"), no = el("button", "", "Missing scent");
+  all.onclick = () => { bare = false; all.className = "on"; no.className = ""; paint(); };
+  no.onclick = () => { bare = true; no.className = "on"; all.className = ""; paint(); };
+  seg.appendChild(all); seg.appendChild(no); top.appendChild(qi); top.appendChild(seg); bd.appendChild(top);
+  const say = el("div", "hint"), tiles = el("div", "ptiles"); bd.appendChild(say); bd.appendChild(tiles);
+  ft.appendChild(el("div", "spacer"));
+  const cancel = el("button", "btn", "Cancel"), ok = el("button", "btn primary");
+  cancel.onclick = () => d.close(); ok.onclick = () => { d.close(); onAdd(Array.from(sel.values())); };
+  ft.appendChild(cancel); ft.appendChild(ok);
+  const paint = () => {
+    const idsOf = s => (S.map.get(s.key) || { ids:[] }).ids, at = tiles.scrollTop;
+    const list = S.styles.filter(s => (!bare || !idsOf(s).length) && (!q || normName(s.style + " " + s.desc + " " + namesFor(idsOf(s))).indexOf(q) >= 0));
+    say.textContent = [list.length > PICK_MAX ? "Showing " + PICK_MAX + " of " + list.length + ": search to narrow it down." : list.length + " style" + (list.length === 1 ? "" : "s") + ".",
+      srcReading() && "Still reading Quote Tracker and UPC_MASTER…"].concat(srcErrors().map(e => "Couldn't read " + e + ".")).filter(Boolean).join(" ");
+    tiles.innerHTML = "";
+    list.slice(0, PICK_MAX).forEach(s => {
+      const had = has.has(s.key), b = el("button", "ptile" + (sel.has(s.key) ? " on" : "")), im = el("div", "im"), p = S.photos.get(s.img);
+      if (p){ const i = el("img"); i.src = p; i.alt = ""; i.loading = "lazy"; im.appendChild(i); } else im.textContent = p === undefined && S.drive ? "…" : "No picture";
+      const tx = el("div", "tx", s.style); tx.appendChild(el("small", null, s.desc || " ")); tx.appendChild(el("small", null, had ? "Already added" : namesFor(idsOf(s)) || "No scent yet"));
+      tx.title = [s.style, s.desc, namesFor(idsOf(s))].filter(Boolean).join(" · ");
+      b.appendChild(im); b.appendChild(tx); b.appendChild(el("span", "ck", "✓")); b.disabled = had;
+      b.onclick = () => { if (sel.has(s.key)) sel.delete(s.key); else sel.set(s.key, s); b.classList.toggle("on", sel.has(s.key)); count(); };
+      tiles.appendChild(b);
+    });
+    tiles.scrollTop = at;
+  };
+  const count = () => { ok.disabled = !sel.size; ok.textContent = sel.size > 1 ? "Add " + sel.size + " styles" : "Add style"; };
+  LIVE.add(paint); d.onclose = () => LIVE.delete(paint);
+  paint(); count(); d.showModal(); qi.focus();
+}
 
 /* Pick the scent(s) for one style from the library. */
 function openPicker(s){
@@ -1210,8 +1256,11 @@ function openPicker(s){
   const paint = () => { paintChosen(); paintTiles(); save.disabled = sel.join(";") === start.join(";"); };
   cancel.onclick = () => d.close();
   save.onclick = async () => {
+    const gone = start.filter(i => sel.indexOf(i) < 0), add = sel.filter(i => start.indexOf(i) < 0);
+    if (gone.length && !(await ask("Remove from " + s.style + "?", gone.map(i => (S.libById.get(i) || {}).name || "Deleted #" + i).join(", ") + " will come off " + s.style + "." +
+      (sel.length ? "" : " The style will have no scent."), "Remove"))) return;
     save.disabled = true; save.textContent = "Saving…";
-    try { await saveScents(s.style, sel); d.close(); renderAll(); }
+    try { await changeScents(s.style, add, gone); d.close(); renderAll(); }
     catch(e){ err.textContent = e.message; save.disabled = false; save.textContent = "Save"; }
   };
   ft.appendChild(cancel); ft.appendChild(save);
@@ -1236,8 +1285,8 @@ function openAddStyle(){
     if (!s){ S.manual.set(k, { style, desc:ds.value.trim(), key:k, img:k }); rebuildStyles(); s = S.styles.find(x => x.key === k); loadPhotos(); }
     d.close(); S.view = "sty"; S.sf = "all"; S.sq = style; renderAll(); openPicker(s);
   };
-  sty.onkeydown = ds.onkeydown = e => { if (e.key === "Enter") ok.click(); };
   ft.appendChild(cancel); ft.appendChild(ok);
+  enterNext([sty, ds, ok]);
   d.showModal(); sty.focus();
 }
 
@@ -1289,6 +1338,7 @@ function demoSeed(){
   const add = (list, fields) => (DEMO_DB.lists[list] = DEMO_DB.lists[list] || []).push({ id:String(++DEMO_DB.seq), fields, mod:"2026-10-0" + (1 + DEMO_DB.seq % 9) + "T12:00:00Z" });
   const L = DEMO_DB.lists; Object.keys(DEMO_COLS).forEach(n => L[n] = []);
   ["Guangzhou Aroma Co.", "Ningbo Sunrise", "Shantou Bright", "Yiwu Fine Scents", "Zhejiang Bloom"].forEach(n => add("Factories", { Title:n, Fragrance:true }));
+  ["Jinghui", "Rifeshow"].forEach(n => add("Factories", { Title:n, Fragrance:true }));
   ["Dongguan Brush Works", "Xiamen Cosmetic Bags", "Ningbo Compact Co.", "Shenzhen Mirror & Gift"].forEach(n => add("Factories", { Title:n, Fragrance:false }));
   const F = [
     ["Vanilla Cashmere Eau de Parfum", "Guangzhou Aroma Co.", "GA-2201", "#e9cf9f", "#f3e7d3", 20],
@@ -1303,7 +1353,7 @@ function demoSeed(){
     ["Midnight Musk Eau de Parfum", "Zhejiang Bloom", "ZB-5512", "#4b4f6b", "#dfe0ea", 20]
   ];
   F.forEach((f, i) => { const opt = f[2].replace(/^[A-Z]+-/, "") + "-" + (1 + i % 3);
-    const fcode = { "Guangzhou Aroma Co.":"GAC", "Ningbo Sunrise":"NBS", "Shantou Bright":"RFS", "Yiwu Fine Scents":"YFS", "Zhejiang Bloom":"ZJB" }[f[1]];
+    const fcode = { "Guangzhou Aroma Co.":"GAC", "Ningbo Sunrise":"NBS", "Shantou Bright":"SHB", "Yiwu Fine Scents":"YFS", "Zhejiang Bloom":"ZJB" }[f[1]];
     add("Fragrance_Library", { Title:f[0], Factory:f[1], FactoryCode:fcode, ScentOption:opt, SampleDate:"2026-09-" + String(8 + i * 2).padStart(2, "0"), Alcohol:f[5], Thumb:f[0] === "Lavender Fields" ? "" : demoVial(f[3], f[4], opt) }); });
   const id = n => L.Fragrance_Library.find(r => r.fields.Title === n).id;
   [["FR1001","3pc Body Mist Gift Set 8oz"],["FR1002","Rollerball Trio 10ml"],["FR1005","Eau de Parfum 3.4oz Boxed"],
@@ -1323,7 +1373,9 @@ async function demoGraph(path, opts){
   if (/^\/sites\/[^/]*:\/sites\//.test(p)) return { id:"demo-site" };
   if (/\/drives\?/.test(p)) return { value:[{ id:"demo-drive", name:CFG.imgDrive }] };
   if (/\/lists\?/.test(p)) return { value:Object.keys(L).map(n => ({ id:n, name:n, displayName:n })) };
-  if (p === "/$batch") return { responses:((body && body.requests) || []).map(r => ({ id:r.id, status:404 })) };
+  const stylePh = k => /^FR/.test(k) ? { "@microsoft.graph.downloadUrl":demoVial(["#e9cf9f", "#f2b3c4", "#9fcbe8", "#cfe6a8", "#b7a3dc"][Number(k.slice(-2)) % 5], "#eef1f6", k) } : null;
+  if (p === "/$batch") return { responses:((body && body.requests) || []).map(r => { const b = stylePh(decodeURIComponent(r.url).replace(/^.*\/|\.jpg$/g, "")); return b ? { id:r.id, status:200, body:b } : { id:r.id, status:404 }; }) };
+  if ((x = /Quote Images\/full\/([^/.]+)\.jpg$/.exec(p))) return stylePh(x[1]) || nf();
   if ((x = /\/full\/([^/.]+)\.jpg/.exec(p))){
     if (m === "DELETE"){ delete DEMO_DB.full[x[1]]; return null; }
     return DEMO_DB.full[x[1]] ? { "@microsoft.graph.downloadUrl":DEMO_DB.full[x[1]] } : nf();
@@ -1340,6 +1392,7 @@ async function demoGraph(path, opts){
     const it = { id:String(++DEMO_DB.seq), fields:Object.assign({}, body.fields), mod:new Date().toISOString() };
     (L[x[1]] = L[x[1]] || []).push(it); return { id:it.id, fields:it.fields };
   }
+  if ((x = /\/lists\/([^/?]+)\/items\/([^/?]+)\?/.exec(p))){ const it = (L[x[1]] || []).find(r => r.id === x[2]); return it ? { id:it.id, fields:Object.assign({}, it.fields) } : nf(); }
   if ((x = /\/lists\/([^/?]+)\/items\?/.exec(p))) return { value:(L[x[1]] || []).map(r => ({ id:r.id, lastModifiedDateTime:r.mod, fields:Object.assign({}, r.fields) })) };
   return nf();
 }
@@ -1410,6 +1463,7 @@ async function boot(){
     gateMsg('<div class="spin"></div>Loading lists…');
     await resolveSite();
     $("#whoName").textContent = S.acct.name || S.acct.username || "";
+    $("#facBtn").hidden = !isAdmin(); $("#facBtn").onclick = openFactories;
     S.missing = [CFG.listLib, CFG.listMap].filter(n => !listId(n));
     if (S.missing.length){
       $("#gate").style.display = "none"; $("#app").style.display = ""; renderAll();
